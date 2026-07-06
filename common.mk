@@ -356,8 +356,8 @@ $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk
 PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink
 
-# Inherit from hardware/dolby makefile.
-$(call inherit-product, hardware/dolby/dolby.mk)
+# Inherit from vendor/sony/dolby makefile.
+$(call inherit-product, vendor/sony/dolby/sonydolby.mk)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8650-common/sm8650-common-vendor.mk)
