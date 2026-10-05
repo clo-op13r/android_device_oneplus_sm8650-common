@@ -185,6 +185,14 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/etc/media_codecs_cliffs_v1.xml',
         'vendor/etc/media_codecs_pineapple.xml',
     ): blob_fixup()
+        .regex_replace(
+            r'<!--\s*(<MediaCodec name="c2\.qti\.dv\.encoder"[^>]*>[\s\S]*?</MediaCodec>)\s*-->',
+            r'\1'
+        )
+        .regex_replace(
+            r'<!--\s*(<MediaCodec name="c2\.qti\.dv\.decoder"[^>]*>[\s\S]*?</MediaCodec>\s*<MediaCodec name="c2\.qti\.dv\.decoder\.secure"[^>]*>[\s\S]*?</MediaCodec>)\s*-->',
+            r'\1'
+        )
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video).*\n', '')
         .regex_replace('media_codecs_vendor_audio', 'media_codecs_dolby_vision')
         .regex_replace(
