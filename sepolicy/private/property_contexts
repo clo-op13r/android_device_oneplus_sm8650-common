@@ -1,0 +1,5 @@
+# Kernel manager (DeviceSettings)
+persist.sys.device_settings.zram_size    u:object_r:exported_system_prop:s0 exact string
+persist.sys.device_settings.zram_algo    u:object_r:exported_system_prop:s0 exact string
+sys.device_settings.zram_apply           u:object_r:exported_system_prop:s0 exact string
+sys.device_settings.post_boot_done       u:object_r:exported_system_prop:s0 exact bool
