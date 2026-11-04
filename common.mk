@@ -63,6 +63,8 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
 # DRM
+PRODUCT_PACKAGES += duck_rkp
+
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey \
     wvmkiller
