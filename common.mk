@@ -33,6 +33,8 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set_bool,qtiaudio,pal_prefer_master_gain,true)
 $(call soong_config_set_bool,qtiaudio,pal_oplus_speaker_protection,true)
+$(call soong_config_set,qtiaudio,headers_namespace,.)
+$(call soong_config_set,qtiaudio,libarpal_namespace,.)
 
 # Boot control
 PRODUCT_PACKAGES += \
