@@ -35,9 +35,15 @@ def lib_fixup_odm_suffix(lib: str, partition: str, *args, **kwargs):
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
+def lib_fixup_subsys_radio_compat(lib: str, partition: str, *args, **kwargs):
+    if lib == 'vendor.oplus.hardware.subsys_radio-V1-ndk':
+        return 'vendor.oplus.hardware.subsys_radio-V1-ndk_compat'
+    return lib
+
 
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    'vendor.oplus.hardware.subsys_radio-V1-ndk': lib_fixup_subsys_radio_compat,
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'com.qualcomm.qti.imscmservice@2.0',
