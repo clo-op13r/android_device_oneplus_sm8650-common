@@ -31,8 +31,6 @@ PRODUCT_COPY_FILES += \
         $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(sku)/audio_effects.xml \
         $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(sku)/audio_policy_configuration.xml)
 
-$(call soong_config_set_bool,qtiaudio,pal_prefer_master_gain,true)
-$(call soong_config_set_bool,qtiaudio,pal_oplus_speaker_protection,true)
 $(call soong_config_set,qtiaudio,headers_namespace,.)
 $(call soong_config_set,qtiaudio,libarpal_namespace,.)
 
