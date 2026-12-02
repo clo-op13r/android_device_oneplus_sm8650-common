@@ -1,1 +1,5 @@
 rw_dir_file(system_app, vendor_sysfs_usb_supply)
+
+# DeviceSettings: display sysfs nodes and alert slider proc node
+rw_dir_file(system_app, vendor_sysfs_graphics)
+r_dir_file(system_app, vendor_proc_tri_state_key)
