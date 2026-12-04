@@ -17,7 +17,7 @@ cc_defaults {
         "-fno-short-enums",
         "-U_DEBUG",
         "-DARM_ARCH_7A",
-        "-Wno-everything",
+        "-Wno-error",
     ],
     srcs: [
         "src/fastrpc_apps_user.c",
