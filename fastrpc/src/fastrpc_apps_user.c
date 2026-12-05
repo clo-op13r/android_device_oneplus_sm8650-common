@@ -1927,3 +1927,96 @@ static int rpcmem_init_me(void) {
    return AEE_SUCCESS;
 }
 PL_DEFINE(rpcmem, rpcmem_init_me, rpcmem_deinit);
+
+int fastrpc_mmap(int domain, int fd, void *addr, int offset, size_t length, uint32_t flags) {
+   struct fastrpc_mem_map req = {0};
+   int dev, nErr = AEE_SUCCESS;
+
+   VERIFYC((domain >= 0) && (domain < NUM_DOMAINS_EXTEND), AEE_EINVALIDDOMAIN);
+   VERIFYC(-1 != (dev = open_dev(domain)), AEE_EINVALIDDEVICE);
+   req.version = 0;
+   req.fd = fd;
+   req.offset = offset;
+   req.flags = flags;
+   req.vaddrin = (uintptr_t)addr;
+   req.length = length;
+   VERIFY(AEE_SUCCESS == (nErr = ioctl(dev, FASTRPC_IOCTL_MEM_MAP, (unsigned long)&req)));
+bail:
+   if (nErr != AEE_SUCCESS) {
+      FARF(ERROR, "Error %x: %s failed. domain %d fd %d offset %d length %zu flags %u\n",
+           nErr, __func__, domain, fd, offset, length, flags);
+   }
+   return nErr;
+}
+
+int fastrpc_munmap(int domain, int fd, void *addr, size_t length) {
+   struct fastrpc_mem_unmap req = {0};
+   int dev, nErr = AEE_SUCCESS;
+
+   VERIFYC((domain >= 0) && (domain < NUM_DOMAINS_EXTEND), AEE_EINVALIDDOMAIN);
+   VERIFYC(-1 != (dev = open_dev(domain)), AEE_EINVALIDDEVICE);
+   req.version = 0;
+   req.fd = fd;
+   req.vaddr = (uintptr_t)addr;
+   req.length = length;
+   VERIFY(AEE_SUCCESS == (nErr = ioctl(dev, FASTRPC_IOCTL_MEM_UNMAP, (unsigned long)&req)));
+bail:
+   if (nErr != AEE_SUCCESS) {
+      FARF(ERROR, "Error %x: %s failed. domain %d fd %d addr %p length %zu\n",
+           nErr, __func__, domain, fd, addr, length);
+   }
+   return nErr;
+}
+
+int dspqueue_create(int domain, uint32_t flags, uint32_t req_queue_size,
+                    uint32_t resp_queue_size, void *packet_callback,
+                    void *error_callback, void *callback_context, void **queue) {
+   (void)domain; (void)flags; (void)req_queue_size; (void)resp_queue_size;
+   (void)packet_callback; (void)error_callback; (void)callback_context; (void)queue;
+   return AEE_EUNSUPPORTED;
+}
+
+int dspqueue_close(void *queue) {
+   (void)queue;
+   return AEE_EUNSUPPORTED;
+}
+
+int dspqueue_export(void *queue, uint64_t *queue_id) {
+   (void)queue; (void)queue_id;
+   return AEE_EUNSUPPORTED;
+}
+
+int dspqueue_read(void *queue, uint32_t *flags, uint32_t max_buffers,
+                  uint32_t *num_buffers, void *buffers,
+                  uint32_t max_message_length, uint32_t *message_length,
+                  uint8_t *message, uint32_t timeout_us) {
+   (void)queue; (void)flags; (void)max_buffers; (void)num_buffers;
+   (void)buffers; (void)max_message_length; (void)message_length;
+   (void)message; (void)timeout_us;
+   return AEE_EUNSUPPORTED;
+}
+
+int dspqueue_read_noblock(void *queue, uint32_t *flags, uint32_t max_buffers,
+                          uint32_t *num_buffers, void *buffers,
+                          uint32_t max_message_length, uint32_t *message_length,
+                          uint8_t *message) {
+   (void)queue; (void)flags; (void)max_buffers; (void)num_buffers;
+   (void)buffers; (void)max_message_length; (void)message_length; (void)message;
+   return AEE_EUNSUPPORTED;
+}
+
+int dspqueue_write(void *queue, uint32_t flags, uint32_t num_buffers,
+                   void *buffers, uint32_t message_length,
+                   const uint8_t *message, uint32_t timeout_us) {
+   (void)queue; (void)flags; (void)num_buffers; (void)buffers;
+   (void)message_length; (void)message; (void)timeout_us;
+   return AEE_EUNSUPPORTED;
+}
+
+int dspqueue_write_noblock(void *queue, uint32_t flags, uint32_t num_buffers,
+                           void *buffers, uint32_t message_length,
+                           const uint8_t *message) {
+   (void)queue; (void)flags; (void)num_buffers; (void)buffers;
+   (void)message_length; (void)message;
+   return AEE_EUNSUPPORTED;
+}

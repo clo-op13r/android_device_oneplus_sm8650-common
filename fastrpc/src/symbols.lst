@@ -52,5 +52,14 @@
       rpcmem_to_fd;
       rpcmem_init;
       rpcmem_deinit;
+      fastrpc_mmap;
+      fastrpc_munmap;
+      dspqueue_create;
+      dspqueue_close;
+      dspqueue_export;
+      dspqueue_read;
+      dspqueue_read_noblock;
+      dspqueue_write;
+      dspqueue_write_noblock;
    local: *;
 };

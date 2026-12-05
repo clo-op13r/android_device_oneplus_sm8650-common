@@ -45,6 +45,28 @@
 #define FASTRPC_IOCTL_INIT_ATTACH_SNS _IO('R', 8)
 #define FASTRPC_IOCTL_INIT_CREATE_STATIC _IOWR('R', 9, struct fastrpc_init_create_static)
 struct fastrpc_init_create_static { __u32 namelen; __u32 memlen; __u64 name; };
+#define FASTRPC_IOCTL_MEM_MAP    _IOWR('R', 10, struct fastrpc_mem_map)
+#define FASTRPC_IOCTL_MEM_UNMAP  _IOWR('R', 11, struct fastrpc_mem_unmap)
+
+struct fastrpc_mem_map {
+	__s32 version;
+	__s32 fd;
+	__s32 offset;
+	__u32 flags;
+	__u64 vaddrin;
+	__u64 length;
+	__u64 vaddrout;
+	__s32 attrs;
+	__s32 reserved[4];
+};
+
+struct fastrpc_mem_unmap {
+	__s32 version;
+	__s32 fd;
+	__u64 vaddr;
+	__u64 length;
+	__s32 reserved[5];
+};
 
 
 #define DEVICE_NAME "adsprpc-smd"
