@@ -1,1 +1,4 @@
 /vendor/bin/duck_rkp    u:object_r:duck_rkp_exec:s0
+
+# Kernel manager ZRAM helper
+/vendor/bin/init\.kernel_manager\.zram\.sh    u:object_r:vendor_qti_init_shell_exec:s0
