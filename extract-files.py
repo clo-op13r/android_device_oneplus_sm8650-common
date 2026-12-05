@@ -174,6 +174,11 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
         .regex_replace(r'.*\bzram or zsmalloc\b.*\n', '')
         .regex_replace(r'-e "zram" -e "zsmalloc"', ''),
+    'vendor/bin/thermal-engine-v2': blob_fixup()
+        .binary_regex_replace(
+            b'\xbf\x06\x00\x31\xc0\x03\x00\x54\x23\xff\xff\x90',
+            b'\xbf\x06\x00\x31\xc0\x06\x00\x54\x23\xff\xff\x90',
+        ),
     'vendor/bin/vendor_modprobe.sh': blob_fixup()
         .regex_replace(r'\n.*OPLUS_BUG_STABILITY[\s\S]*?OPLUS_BUG_STABILITY.*\n', ''),
     (
