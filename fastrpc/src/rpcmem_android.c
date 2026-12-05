@@ -43,6 +43,7 @@
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <errno.h>
+#include <linux/dma-heap.h>
 
 #define PAGE_SIZE 4096
 #define PAGE_MASK ~((uintptr_t)PAGE_SIZE - 1)
@@ -62,6 +63,29 @@ extern int open_device_node(int domain);
 static int rpcmem_open_dev()
 {
 	return open_device_node(3);
+}
+
+static int rpcmem_open_dma_heap()
+{
+	static int dma_heap_fd = -1;
+	int fd;
+
+	fd = __atomic_load_n(&dma_heap_fd, __ATOMIC_ACQUIRE);
+	if (fd >= 0)
+		return fd;
+
+	fd = open("/dev/dma_heap/qcom,system", O_RDONLY | O_CLOEXEC);
+	if (fd < 0)
+		fd = open("/dev/dma_heap/system", O_RDONLY | O_CLOEXEC);
+	if (fd >= 0) {
+		int expected = -1;
+		if (!__atomic_compare_exchange_n(&dma_heap_fd, &expected, fd, 0,
+						 __ATOMIC_RELEASE, __ATOMIC_ACQUIRE)) {
+			close(fd);
+			fd = expected;
+		}
+	}
+	return fd;
 }
 
 void rpcmem_init()
@@ -105,23 +129,44 @@ int rpcmem_to_fd(void *po) {
 
 void *rpcmem_alloc_internal(int heapid, uint32 flags, int size)
 {
-	struct rpc_info *rinfo;
+	struct rpc_info *rinfo = NULL;
+	struct dma_heap_allocation_data heap_data;
 	struct fastrpc_alloc_dma_buf buf;
+	int alloc_fd = -1;
+	int heap_fd;
 	int nErr = 0;
 	(void)heapid;
 	(void)flags;
-	int dev = rpcmem_open_dev();
 
+	VERIFY(size > 0);
 	VERIFY(0 != (rinfo = calloc(1, sizeof(*rinfo))));
 
-	buf.size = size + PAGE_SIZE;
-	buf.fd = -1;
-	buf.flags = 0;
+	heap_fd = rpcmem_open_dma_heap();
+	if (heap_fd >= 0) {
+		memset(&heap_data, 0, sizeof(heap_data));
+		heap_data.len = ((size_t)size + PAGE_SIZE - 1) & ~(size_t)(PAGE_SIZE - 1);
+		heap_data.fd = 0;
+		heap_data.fd_flags = O_RDWR | O_CLOEXEC;
+		heap_data.heap_flags = 0;
+		if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &heap_data) == 0) {
+			alloc_fd = (int)heap_data.fd;
+		}
+	}
 
-	VERIFY((0 == ioctl(dev, FASTRPC_IOCTL_ALLOC_DMA_BUFF, (unsigned long)&buf)) || errno == ENOTTY);
-	VERIFY(0 != (rinfo->buf = mmap(0, size, PROT_READ | PROT_WRITE, MAP_SHARED, buf.fd, 0)));
-	rinfo->fd = buf.fd;
-	rinfo->aligned_buf = (void *)(((uintptr_t)rinfo->buf /*+ PAGE_SIZE*/) & PAGE_MASK);
+	if (alloc_fd < 0) {
+		int dev = rpcmem_open_dev();
+		VERIFY(dev >= 0);
+		buf.size = size + PAGE_SIZE;
+		buf.fd = -1;
+		buf.flags = 0;
+		VERIFY((0 == ioctl(dev, FASTRPC_IOCTL_ALLOC_DMA_BUFF, (unsigned long)&buf)) || errno == ENOTTY);
+		alloc_fd = buf.fd;
+	}
+
+	VERIFY(alloc_fd >= 0);
+	rinfo->buf = mmap(0, size, PROT_READ | PROT_WRITE, MAP_SHARED, alloc_fd, 0);
+	VERIFY(rinfo->buf != MAP_FAILED && rinfo->buf != NULL);
+	rinfo->fd = alloc_fd;
 	rinfo->aligned_buf = rinfo->buf;
 	rinfo->size = size;
 	pthread_mutex_lock(&rpcmt);
@@ -132,12 +177,12 @@ void *rpcmem_alloc_internal(int heapid, uint32 flags, int size)
 bail:
 	if (nErr)
 	{
+		if (alloc_fd >= 0)
+		{
+			close(alloc_fd);
+		}
 		if (rinfo)
 		{
-			if (rinfo->buf)
-			{
-				free(rinfo->buf);
-			}
 			free(rinfo);
 		}
 	}
@@ -148,7 +193,6 @@ void rpcmem_free_internal(void *po)
 {
 	struct rpc_info *rinfo, *rfree = 0;
 	QNode *pn, *pnn;
-	int nErr = 0;
 
 	pthread_mutex_lock(&rpcmt);
 	QLIST_NEXTSAFE_FOR_ALL(&rpclst, pn, pnn)
@@ -164,14 +208,11 @@ void rpcmem_free_internal(void *po)
 	pthread_mutex_unlock(&rpcmt);
 	if (rfree)
 	{
-		int dev = rpcmem_open_dev();
-
 		munmap(rfree->buf, rfree->size);
+		if (rfree->fd >= 0)
+			close(rfree->fd);
 		free(rfree);
 	}
-bail:
-	return;
-
 }
 
 void rpcmem_free(void* po) {

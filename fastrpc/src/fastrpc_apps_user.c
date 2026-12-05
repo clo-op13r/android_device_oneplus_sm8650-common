@@ -1472,17 +1472,13 @@ static int open_device_node_internal (int domain_id) {
       }
       break;
     case CDSP_DOMAIN_ID:
-       if (hlist && hlist[domain_id].dsppd != USER_PD) {
-         dev = open(get_secure_domain_name(domain), O_NONBLOCK);
-         if (dev >= 0) break;
-       }
-       dev = open(get_domain_name(domain), O_NONBLOCK);
-       if((dev < 0) && (errno == ENOENT)) {
+       dev = open(get_secure_domain_name(domain), O_NONBLOCK);
+       if (dev < 0) {
          FARF(HIGH, "Device node %s open failed for domain %d (errno %s),"
                    "falling back to node %s \n",
-                   get_domain_name(domain), domain, strerror(errno),
-                   get_secure_domain_name(domain));
-         dev = open(get_secure_domain_name(domain), O_NONBLOCK);
+                   get_secure_domain_name(domain), domain, strerror(errno),
+                   get_domain_name(domain));
+         dev = open(get_domain_name(domain), O_NONBLOCK);
        }
        break;
     default:
