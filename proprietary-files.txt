@@ -77,11 +77,16 @@ vendor/lib/rfsa/adsp/nearby.so
 vendor/lib64/hw/com.dsi.ant@1.0-impl.so
 
 # Audio
+vendor/lib64/hw/audio.primary.pineapple.so
 vendor/lib64/libadm.so
+vendor/lib64/libagm.so
+vendor/lib64/libar-pal.so
+vendor/lib64/libaudio_log_utils.so
 vendor/lib64/libaudiofeaturestats.so
 vendor/lib64/libdsd2pcm.so
 vendor/lib64/libmcs.so
 vendor/lib64/libqtigefar.so
+vendor/lib64/vendor.qti.hardware.pal@1.0-impl.so
 vendor/lib64/vendor.qti.voiceprint@1.0.so
 
 # Audio (ASR)
