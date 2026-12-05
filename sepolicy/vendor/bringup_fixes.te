@@ -1,0 +1,11 @@
+# GNSS HAL reading qc_aon_presence prop
+get_prop(vendor_hal_gnss_qti, vendor_qc_aon_prop)
+
+# rmt_storage checking /proc/oplusVersion
+r_dir_file(vendor_rmt_storage, vendor_proc_oplus_version)
+
+# qti_init_shell accessing /mnt/vendor/persist/wlan
+allow vendor_qti_init_shell vendor_persist_wcnss_service_file:dir search;
+
+# Camera HAL spurious zygote_config_prop read
+dontaudit hal_camera_default zygote_config_prop:file read;
