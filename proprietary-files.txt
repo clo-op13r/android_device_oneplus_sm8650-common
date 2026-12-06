@@ -200,9 +200,6 @@ vendor/lib64/libDcfHalLogger.so
 vendor/lib64/libDcfHalQtiMutex.so
 
 # Diag
-vendor/bin/diag-router
-vendor/etc/init/vendor.qti.diag.rc
-vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml
 vendor/lib64/libdiag.so
 vendor/lib64/libdiagjni.so
 vendor/lib64/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_vendor
