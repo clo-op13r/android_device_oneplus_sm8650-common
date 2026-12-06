@@ -311,8 +311,6 @@ vendor/etc/init/vendor.qti.rmt_storage.rc
 # RIL
 vendor/bin/hw/qcrilNrd
 vendor/bin/ks
-vendor/bin/qtigetprop
-vendor/bin/qtisetprop
 vendor/etc/init/qcrilNrd.rc
 vendor/etc/qcril_database/upgrade/config/0006.0_config.sql
 vendor/etc/qcril_database/upgrade/config/0007.0_config.sql
