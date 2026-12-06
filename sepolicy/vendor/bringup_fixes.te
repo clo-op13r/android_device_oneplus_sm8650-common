@@ -4,8 +4,20 @@ get_prop(vendor_hal_gnss_qti, vendor_qc_aon_prop)
 # rmt_storage checking /proc/oplusVersion
 r_dir_file(vendor_rmt_storage, vendor_proc_oplus_version)
 
-# qti_init_shell accessing /mnt/vendor/persist/wlan
-allow vendor_qti_init_shell vendor_persist_wcnss_service_file:dir search;
+# qti_init_shell accessing /mnt/vendor/persist/wlan and UFS read_ahead_kb
+allow vendor_qti_init_shell vendor_persist_wcnss_service_file:dir r_dir_perms;
+allow vendor_qti_init_shell vendor_persist_wcnss_service_file:file { rw_file_perms setattr };
+allow vendor_qti_init_shell vendor_sysfs_scsi_target:file w_file_perms;
+
+# Audio HAL setting vendor.audio.daemon.agm
+set_prop(hal_audio_default, vendor_audio_prop)
+
+# PowerOptService reading measured_fps
+allow vendor_hal_poweroptservice_qti vendor_sysfs_graphics:file r_file_perms;
+
+# Silence benign spurious reads
+dontaudit oplus_touchdaemon default_prop:file read;
+dontaudit kernel mnt_vendor_file:dir search;
 
 # Camera HAL spurious zygote_config_prop read
 dontaudit hal_camera_default zygote_config_prop:file read;
