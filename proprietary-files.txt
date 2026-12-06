@@ -172,7 +172,6 @@ vendor/etc/charger_fw_fstab.qti
 # Charger (Oplus)
 odm/bin/hw/gauged
 odm/bin/hw/vendor.oplus.hardware.charger-V12-service
-odm/bin/hw/wlschgd
 odm/etc/init/vendor.oplus.hardware.charger-V12-service.rc
 odm/etc/vintf/manifest/manifest_oplus_charger_aidl.xml
 odm/etc/charge.cfg
@@ -297,10 +296,7 @@ odm/etc/horae/horae_target.conf
 system/lib64/libostatslog.so:system_ext/lib64/libostatslog.so
 system_ext/bin/horae
 system_ext/etc/horae/horae.conf
-system_ext/etc/horae/horae_SM7675.conf
-system_ext/etc/horae/horae_SM8635.conf
 system_ext/etc/horae/horae_SM8650.conf
-system_ext/etc/horae/horae_SM8650_CAIHONG.conf
 system_ext/etc/init/horae.rc
 
 # Hotword enrollment
@@ -316,19 +312,12 @@ vendor/etc/vintf/manifest/manifest_identity_credential.xml
 vendor/lib64/libqtiidentitycredential.so
 
 # Init
-vendor/bin/init.crda.sh
-vendor/bin/init.kernel.post_boot-cliffs.sh
-vendor/bin/init.kernel.post_boot-cliffs_2_2_1.sh
-vendor/bin/init.kernel.post_boot-cliffs_2_3_0.sh
-vendor/bin/init.kernel.post_boot-cliffs_3_3_1.sh
 vendor/bin/init.kernel.post_boot-memory.sh
 vendor/bin/init.kernel.post_boot-pineapple_2_3_1_1.sh
 vendor/bin/init.kernel.post_boot-pineapple_2_3_2_0.sh
-vendor/bin/init.mdm.sh
 vendor/bin/init.qcom.class_core.sh
 vendor/bin/init.qcom.coex.sh
 vendor/bin/init.qcom.efs.sync.sh
-vendor/bin/init.qcom.sdio.sh
 vendor/bin/init.qti.kernel.sh
 vendor/bin/init.qti.write.sh
 vendor/bin/system_dlkm_modprobe.sh
@@ -343,7 +332,6 @@ vendor/lib64/vendor.qti.hardware.limits@1.1.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.qti.hardware.limits@1.2.so
 
 # Log core (Oplus)
-odm/bin/oldc_vnd
 odm/lib64/libolc_vnd.so
 vendor/lib64/libolc_vnd.so;MODULE_SUFFIX=_vendor
 
@@ -396,13 +384,7 @@ odm/lib64/libqcodec2_dolbydecoderfilter.so
 odm/lib64/libqcodec2_dolbyencoderfilter.so
 
 # Media configs
-vendor/etc/media_cliffs_v0/video_system_specs.json
-vendor/etc/media_cliffs_v1/video_system_specs.json
 vendor/etc/media_pineapple/video_system_specs.json
-vendor/etc/media_codecs_cliffs_v0.xml
-vendor/etc/media_codecs_cliffs_v1.xml
-vendor/etc/media_codecs_performance_cliffs_v0.xml
-vendor/etc/media_codecs_performance_cliffs_v1.xml
 vendor/etc/media_codecs_performance_pineapple_vendor.xml:vendor/etc/media_codecs_performance_pineapple.xml;TRYSRCFIRST
 vendor/etc/media_codecs_pineapple_vendor.xml:vendor/etc/media_codecs_pineapple.xml;TRYSRCFIRST
 
@@ -482,7 +464,6 @@ vendor/bin/qmipriod
 vendor/bin/qrtr-cfg
 vendor/bin/qrtr-lookup
 vendor/bin/qrtr-ns
-vendor/etc/init/qmipriod.debug.rc
 vendor/etc/init/qmipriod.rc
 vendor/etc/init/vendor.qti.smp2p.rc
 vendor/etc/seccomp_policy/qti-systemd.policy
@@ -723,9 +704,7 @@ vendor/lib64/libnative-api.so
 vendor/lib64/libqcbor.so
 
 # SSR
-vendor/bin/ssr_diag
 vendor/bin/ssr_setup
-vendor/bin/subsystem_ramdump
 vendor/lib64/libsubsystem_control.so
 
 # Synx
