@@ -56,7 +56,6 @@ on early-init
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 
 on init
-    start vendor-early_eth
     start memory-boot
 
 on post-fs
@@ -202,10 +201,3 @@ service load_dlkm /vendor/bin/load_dlkm
     seclabel u:r:vendor_modprobe:s0
     oneshot
 
-service vendor-early_eth /vendor/bin/sh /vendor/bin/early_eth.sh
-    user net_admin
-    group system inet net_admin
-    capabilities NET_ADMIN
-    disabled
-    oneshot
-    timeout_period 2

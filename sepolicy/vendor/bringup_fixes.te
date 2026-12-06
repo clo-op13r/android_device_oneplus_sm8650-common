@@ -21,3 +21,14 @@ dontaudit kernel mnt_vendor_file:dir search;
 
 # Camera HAL spurious zygote_config_prop read
 dontaudit hal_camera_default zygote_config_prop:file read;
+
+# Oplus sensor HAL & QESDK sensor property reads
+get_prop(hal_oplus_sensor_aidl, vendor_sensors_prop)
+get_prop(vendor_sensors, vendor_qc_aon_prop)
+get_prop(vendor_sensors_qesdk, vendor_qc_aon_prop)
+
+# vendor_modprobe setting scheduling priority at boot
+allow vendor_modprobe self:capability sys_nice;
+
+# Audio HAL benign sysfs debug dir probe
+dontaudit hal_audio_default sysfs:dir read;
