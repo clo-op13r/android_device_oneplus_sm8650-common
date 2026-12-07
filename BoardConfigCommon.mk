@@ -123,6 +123,7 @@ BOOT_SECURITY_PATCH := 2026-11-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # SEPolicy
+include hardware/oplus/sepolicy/common/SEPolicy.mk
 include hardware/oplus/sepolicy/qti/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
@@ -164,6 +165,7 @@ BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 5
 
 # Wlan
 include device/qcom/wlan/pineapple/BoardConfigWlan.mk
+TARGET_WLAN_SKIP_INI_SYMLINK := true
 
 # Include the proprietary files BoardConfig.
 include vendor/oneplus/sm8650-common/BoardConfigVendor.mk
