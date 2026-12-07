@@ -156,7 +156,11 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'com.oplus.locationproxy', b'com.google.android.carrierlocation')
         .binary_regex_replace(b'DEBUG_LEVEL = 3', b'DEBUG_LEVEL = 2'),
     'odm/etc/init/init.network.rc': blob_fixup()
-        .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1'),
+        .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1')
+        .regex_replace(r'(?:\r?\n)?service oplus_diag_mdlog_(?:start|stop|nrt) /system/vendor/bin/diag_mdlog[^\r\n]*\r?\n(?:[ \t]+[^\r\n]+\r?\n)*', ''),
+    'odm/etc/init/vendor.oplus.hardware.charger-V12-service.rc': blob_fixup()
+        .regex_replace(r'\r?\nservice ufcsd /odm/bin/hw/ufcsd\r?\n(?:[ \t]+[^\r\n]+\r?\n)*', '\n')
+        .regex_replace(r'[ \t]*start ufcsd\r?\n', ''),
     'odm/etc/izat.conf': blob_fixup()
         .regex_replace(r'(PROCESS_NAME=lowi-server\nPROCESS_ARGUMENT=\nPROCESS_STATE=)DISABLED', r'\1ENABLED'),
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
@@ -191,11 +195,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/vendor.libdpmframework.so',
     ): blob_fixup()
         .add_needed('libbinder_shim.so'),
-    (
-        'vendor/etc/media_codecs_cliffs_v0.xml',
-        'vendor/etc/media_codecs_cliffs_v1.xml',
-        'vendor/etc/media_codecs_pineapple.xml',
-    ): blob_fixup()
+    'vendor/etc/media_codecs_pineapple.xml': blob_fixup()
         .regex_replace(
             r'<!--\s*(<MediaCodec name="c2\.qti\.dv\.encoder"[^>]*>[\s\S]*?</MediaCodec>)\s*-->',
             r'\1'
@@ -222,6 +222,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
             r'(service\s+vendor\.dpmd\s+/vendor/bin/vendor\.dpmd\s*\n)',
             r'\1    user root\n'
+        ),
+    'vendor/etc/init/vendor.sensors.qti.rc': blob_fixup()
+        .regex_replace(
+            r'\nservice vendor-sensor-sh /vendor/bin/init\.qcom\.sensors\.sh\n'
+            r'(?:[ \t]+[^\n]+\n)*',
+            '',
         ),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .regex_replace(r'sensors\.qsh\.so', 'sensors.fusionlight.so')

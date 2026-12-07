@@ -54,7 +54,7 @@ PRODUCT_PACKAGES += \
 AUDIO_HAL_DIR := vendor/qcom/opensource/audio-hal/primary-hal
 CONFIG_HAL_SRC_DIR := $(AUDIO_HAL_DIR)/configs/pineapple
 CONFIG_PAL_SRC_DIR := $(AUDIO_HAL_DIR)/../../pal/configs/pineapple
-QCV_FAMILY_SKUS := pineapple cliffs
+QCV_FAMILY_SKUS := pineapple
 
 PRODUCT_COPY_FILES += \
 $(foreach DEVICE_SKU, $(QCV_FAMILY_SKUS), \
@@ -89,9 +89,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery
-
-# Passthrough charging
-PRODUCT_PACKAGES += \
 
 # Camera
 PRODUCT_COPY_FILES += \
@@ -165,7 +162,6 @@ PRODUCT_PACKAGES += \
     init.aospa.rc \
     init.class_main.sh \
     init.kernel.post_boot.sh \
-    init.kernel.post_boot-cliffs_default_3_4_1.sh \
     init.kernel.post_boot-pineapple.sh \
     init.kernel.post_boot-pineapple_default_2_3_2_1.sh \
     init.oplus.rc \

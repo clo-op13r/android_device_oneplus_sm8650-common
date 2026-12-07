@@ -311,8 +311,6 @@ vendor/etc/init/vendor.qti.rmt_storage.rc
 # RIL
 vendor/bin/hw/qcrilNrd
 vendor/bin/ks
-vendor/bin/qtigetprop
-vendor/bin/qtisetprop
 vendor/etc/init/qcrilNrd.rc
 vendor/etc/qcril_database/upgrade/config/0006.0_config.sql
 vendor/etc/qcril_database/upgrade/config/0007.0_config.sql
@@ -347,12 +345,9 @@ vendor/etc/vintf/manifest/atfwd-saidl.xml
 vendor/etc/vintf/manifest/deviceinfo-saidl.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.radio.qtiradioconfig.xml
 vendor/etc/O_STX_platform_license.pfm
-vendor/etc/O_TDD-Bypass_SM7675_platform_license.pfm
 vendor/etc/O_TDD-Bypass_platform_license.pfm
 vendor/etc/SDA_platform_license.pfm
 vendor/etc/SNS_platform_license.pfm
-vendor/etc/SNS_platform_license_for_SM7675.pfm
-vendor/etc/SNS_trial_no_secure_license_for_SM8635.pfm
 vendor/etc/telephony_packages.xml
 vendor/lib64/deviceInfoServiceModuleNr.so
 vendor/lib64/libQtiRilLoadable.so
