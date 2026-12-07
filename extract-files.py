@@ -35,9 +35,15 @@ def lib_fixup_odm_suffix(lib: str, partition: str, *args, **kwargs):
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
+def lib_fixup_subsys_radio_compat(lib: str, partition: str, *args, **kwargs):
+    if lib == 'vendor.oplus.hardware.subsys_radio-V1-ndk':
+        return 'vendor.oplus.hardware.subsys_radio-V1-ndk_compat'
+    return lib
+
 
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    'vendor.oplus.hardware.subsys_radio-V1-ndk': lib_fixup_subsys_radio_compat,
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'com.qualcomm.qti.imscmservice@2.0',
@@ -168,6 +174,11 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
         .regex_replace(r'.*\bzram or zsmalloc\b.*\n', '')
         .regex_replace(r'-e "zram" -e "zsmalloc"', ''),
+    'vendor/bin/thermal-engine-v2': blob_fixup()
+        .binary_regex_replace(
+            b'\xbf\x06\x00\x31\xc0\x03\x00\x54\x23\xff\xff\x90',
+            b'\xbf\x06\x00\x31\xc0\x06\x00\x54\x23\xff\xff\x90',
+        ),
     'vendor/bin/vendor_modprobe.sh': blob_fixup()
         .regex_replace(r'\n.*OPLUS_BUG_STABILITY[\s\S]*?OPLUS_BUG_STABILITY.*\n', ''),
     (
