@@ -43,9 +43,6 @@ on early-init
     # Set the default message loglevel to KERN_INFO
     write /proc/sys/kernel/printk "4 6 1 7"
 
-    # Mount tracefs in /sys/kernel/tracing as CONFIG_DEBUG_FS might be
-    # disabled and /sys/kernel/debug/tracing might not be available
-    mount tracefs tracefs /sys/kernel/tracing
     chmod 0755 /sys/kernel/tracing
 
     chown root system /dev/kmsg
@@ -56,7 +53,6 @@ on early-init
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 
 on init
-    start vendor-early_eth
     start memory-boot
 
 on post-fs
@@ -69,12 +65,6 @@ on post-fs
     chown root system /sys/fs/cgroup/memory/bg/tasks
     chmod 0660 /sys/fs/cgroup/memory/bg/tasks
 
-    # update scheduler tunables
-    write /dev/cpuctl/foreground/cpu.uclamp.sched_boost_no_override 1
-    write /dev/cpuctl/top-app/cpu.uclamp.sched_boost_no_override 1
-    write /dev/cpuctl/background/cpu.uclamp.colocate 0
-    write /dev/cpuctl/foreground/cpu.uclamp.colocate 0
-    write /dev/cpuctl/top-app/cpu.uclamp.colocate 1
 
     # set aggressive read ahead for dm-0 and dm-1 during boot up
     write /sys/block/dm-0/queue/read_ahead_kb 2048
@@ -85,7 +75,6 @@ on early-boot
     # Allow subsystem (modem etc) debugging
     start vendor.pd_mapper
     exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/kernel/boot_adsp/boot 1
-    exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/kernel/boot_cdsp/boot 1
     exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/devices/virtual/cvp/cvp/boot 1
 
 on boot
@@ -209,10 +198,3 @@ service load_dlkm /vendor/bin/load_dlkm
     seclabel u:r:vendor_modprobe:s0
     oneshot
 
-service vendor-early_eth /vendor/bin/sh /vendor/bin/early_eth.sh
-    user net_admin
-    group system inet net_admin
-    capabilities NET_ADMIN
-    disabled
-    oneshot
-    timeout_period 2
