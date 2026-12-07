@@ -1,3 +1,6 @@
+# Activity trigger
+ro.activity_trigger.enable=false
+
 # Audio
 audio.sys.mute.latency.factor=2
 audio.sys.noisy.broadcast.delay=600
