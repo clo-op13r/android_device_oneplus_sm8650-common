@@ -308,6 +308,14 @@ do
 	echo 2726 > $ddrprime/freq_scale_ceil_mhz
 done
 
+# Disable block I/O stats accounting overhead
+for queue in /sys/block/sd*/queue /sys/block/dm-*/queue
+do
+	if [ -f "$queue/iostats" ]; then
+		echo 0 > "$queue/iostats"
+	fi
+done
+
 echo s2idle > /sys/power/mem_sleep
 echo N > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
 
