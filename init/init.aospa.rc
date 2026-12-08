@@ -28,3 +28,7 @@ on property:vendor.post_boot.parsed=1
     # Set CPU Boost Duration
     write /sys/devices/system/cpu/cpu_boost/input_boost_ms 100
     write /proc/sys/walt/input_boost/input_boost_ms 100
+
+    # Keep dex2oat off Prime core (CPU7)
+    setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
+    setprop dalvik.vm.dex2oat-threads 7
