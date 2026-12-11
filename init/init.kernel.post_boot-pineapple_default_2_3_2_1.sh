@@ -146,6 +146,9 @@ if [ -d /proc/sys/walt ]; then
 	# Turn off scheduler boost at the end
 	echo 0 > /proc/sys/walt/sched_boost
 
+	# Use conservative predictive load for stricter power efficiency
+	echo 1 > /proc/sys/walt/sched_conservative_pl
+
 	# configure input boost settings
 	if [ $rev == "1.0" ] || [ $rev == "1.1" ]; then
 		echo 1440000 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
@@ -162,11 +165,11 @@ if [ -d /proc/sys/walt ]; then
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy2/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy2/walt/up_rate_limit_us
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy2/walt/up_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy5/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy5/walt/up_rate_limit_us
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy5/walt/up_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us
+	echo 1000 > /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us
 
 	echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
 	echo 1 > /sys/devices/system/cpu/cpufreq/policy2/walt/pl
@@ -213,8 +216,8 @@ fi
 echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # cpuset parameters
-echo 0-1 5-6 > /dev/cpuset/background/cpus
-echo 0-1 5-6 > /dev/cpuset/system-background/cpus
+echo 0-1 > /dev/cpuset/background/cpus
+echo 0-1,5-6 > /dev/cpuset/system-background/cpus
 
 
 # configure bus-dcvs
