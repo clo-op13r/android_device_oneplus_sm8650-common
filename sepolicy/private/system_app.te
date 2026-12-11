@@ -1,2 +1,7 @@
 # GameSpace: touch firmware game tuning
 hal_client_domain(system_app, vendor_hal_oplus_touch)
+
+# DeviceSettings: eSIM switcher
+hal_client_domain(system_app, vendor_hal_oplus_esim)
+hal_client_domain(system_app, hal_telephony)
+allow system_app secure_element_service:service_manager find;

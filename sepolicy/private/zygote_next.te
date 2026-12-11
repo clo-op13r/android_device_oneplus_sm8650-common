@@ -1,0 +1,2 @@
+# Allow zygote_next to reopen its own memfds (e.g. seapp_contexts via /proc/self/fd)
+allow zygote_next zygote_next_tmpfs:file open;

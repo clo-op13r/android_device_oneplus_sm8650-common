@@ -1,0 +1,2 @@
+# Silence benign init.svc.* status probe from vendor secure_element HAL
+dontaudit hal_secure_element_server init_service_status_private_prop:file read;

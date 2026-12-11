@@ -1,0 +1,2 @@
+# Allow mediaserver to read QTI GPP system property
+get_prop(mediaserver, vendor_sys_gpp_prop)
