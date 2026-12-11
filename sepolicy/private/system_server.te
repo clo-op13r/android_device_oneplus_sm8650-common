@@ -1,0 +1,5 @@
+# Allow TcmReceiver in system_server to connect to /dev/socket/tcmd
+unix_socket_connect(system_server, vendor_dpmtcm, vendor_tcmd)
+
+# Allow android.display in system_server to read WFD sys prop on -user builds
+get_prop(system_server, vendor_wfd_sys_prop)

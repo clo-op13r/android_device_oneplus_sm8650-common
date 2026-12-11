@@ -1,0 +1,5 @@
+# Allow SystemUI to read UVC webcam property
+get_prop(platform_app, usb_uvc_enabled_prop)
+
+# Allow SystemUI to read Bluetooth LE Audio properties
+get_prop(platform_app, bluetooth_lea_prop)

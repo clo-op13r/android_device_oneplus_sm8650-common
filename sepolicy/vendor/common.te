@@ -1,0 +1,70 @@
+# GNSS HAL reading qc_aon_presence prop
+get_prop(vendor_hal_gnss_qti, vendor_qc_aon_prop)
+
+# rmt_storage checking /proc/oplusVersion
+r_dir_file(vendor_rmt_storage, vendor_proc_oplus_version)
+
+# qti_init_shell accessing /mnt/vendor/persist/wlan and UFS read_ahead_kb
+allow vendor_qti_init_shell vendor_persist_wcnss_service_file:dir r_dir_perms;
+allow vendor_qti_init_shell vendor_persist_wcnss_service_file:file { rw_file_perms setattr };
+allow vendor_qti_init_shell vendor_sysfs_scsi_target:file w_file_perms;
+
+# Audio HAL setting vendor.audio.daemon.agm
+set_prop(hal_audio_default, vendor_audio_prop)
+
+# PowerOptService reading measured_fps
+allow vendor_hal_poweroptservice_qti vendor_sysfs_graphics:file r_file_perms;
+
+# Silence benign spurious reads
+dontaudit oplus_touchdaemon default_prop:file read;
+dontaudit kernel mnt_vendor_file:dir search;
+
+# Camera HAL spurious zygote_config_prop read
+dontaudit hal_camera_default zygote_config_prop:file read;
+
+# Oplus sensor HAL & QESDK sensor property reads
+get_prop(hal_oplus_sensor_aidl, vendor_sensors_prop)
+get_prop(vendor_sensors, vendor_qc_aon_prop)
+get_prop(vendor_sensors_qesdk, vendor_qc_aon_prop)
+
+# vendor_modprobe setting scheduling priority at boot
+allow vendor_modprobe self:capability sys_nice;
+allow vendor_modprobe self:key write;
+allow vendor_modprobe kernel:process setsched;
+
+# Audio HAL benign sysfs debug dir probe
+dontaudit hal_audio_default sysfs:dir read;
+
+# Allow priv_app_36 Perf HAL access and AIDL servicemanager callbacks
+hal_client_domain(priv_app_36, vendor_hal_perf)
+binder_use(vendor_hal_poweroptservice_qti)
+binder_use(vendor_hal_display_color_default)
+hal_client_domain(priv_app_36, vendor_hal_qspmhal)
+
+# Private coredomain apps (e.g. permissioncontroller_app) probing QSPM AIDL HAL;
+# mirrors device/qcom/sepolicy_vndr hwservice dontaudit (private domains cannot be named in vendor policy)
+dontaudit appdomain vendor_hal_qspmhal_service:service_manager find;
+
+# qti_init_shell tuning vm.swappiness
+allow vendor_qti_init_shell vendor_proc_swappiness:file w_file_perms;
+
+# AIDL servicemanager callbacks to vendor mediacodec
+binder_use(mediacodec)
+
+# Silence benign system_server probe of vendor_default_prop (forbidden by AOSP neverallow)
+dontaudit system_server vendor_default_prop:file read;
+
+# Kernel Bluetooth RFCOMM daemon (krfcommd) capability
+allow kernel self:capability net_bind_service;
+
+# Private coredomain apps (updater_app, ifaa_app, mediaprovider_app, device_as_webcam)
+# probing Perf AIDL HAL; works around typo in device/qcom/sepolicy_vndr/qva/vendor/common/domain.te:30
+# (which wrote hwservice_manager instead of service_manager; private domains cannot be named in vendor policy)
+dontaudit appdomain vendor_hal_perf2_service:service_manager find;
+
+# Allow mediaserver to read QTI display properties
+get_prop(mediaserver, vendor_display_prop)
+
+# Silence benign qseecomd UFS LUN scan probing non-LUN4 raw devices (LUN4 is allowed in sepolicy_vndr)
+dontaudit tee device:chr_file rw_file_perms;
+dontaudit tee { boot_block_device vendor_gpt_block_device vendor_xbl_block_device }:blk_file r_file_perms;

@@ -2,3 +2,6 @@
 
 # Kernel manager ZRAM helper
 /vendor/bin/init\.kernel_manager\.zram\.sh    u:object_r:vendor_qti_init_shell_exec:s0
+
+# UFS LUNs sd[b-h] read_ahead_kb (mirrors device/qcom/common sda rule)
+/sys/devices(/platform)?/soc/[a-f0-9]+.ufshc/host0/target0:0:0/0:0:0:[0-9]+/block/sd[b-h]/queue/read_ahead_kb u:object_r:vendor_sysfs_scsi_target:s0
