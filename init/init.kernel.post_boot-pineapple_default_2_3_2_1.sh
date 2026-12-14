@@ -329,7 +329,7 @@ verify_pasr_support()
 enable_thp()
 {
 	# Enable THP
-	echo always > /sys/kernel/mm/transparent_hugepage/enabled
+	echo madvise > /sys/kernel/mm/transparent_hugepage/enabled
 
 	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
 	MemTotal=${MemTotalStr:16:8}
