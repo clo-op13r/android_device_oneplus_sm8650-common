@@ -28,4 +28,8 @@
         <item>com.android.systemui.clocks.weather</item>
         <item>org.lineageos.settings.device</item>
     </string-array>
+
+    <!-- CPU temperature divider for CPUInfoService (millidegrees C) -->
+    <string name="config_cpuTempSensor" translatable="false">/sys/class/thermal/thermal_zone1/temp</string>
+    <integer name="config_cpuTempDivider">1000</integer>
 </resources>
