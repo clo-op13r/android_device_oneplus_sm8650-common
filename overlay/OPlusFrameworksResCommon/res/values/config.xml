@@ -119,4 +119,7 @@
     <!-- CPU temperature divider (thermal_zone sysfs reports millidegrees C) -->
     <string name="config_cpu_temp_path">/sys/class/thermal/thermal_zone1/temp</string>
     <integer name="config_sysCPUTempMultiplier">1000</integer>
+
+    <!-- Skip GPS/network location prefetch before entering Deep Doze (motion sensor remains active) -->
+    <bool name="config_autoPowerModePrefetchLocation">false</bool>
 </resources>
