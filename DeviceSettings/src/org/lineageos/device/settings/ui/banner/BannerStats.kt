@@ -54,7 +54,15 @@ object BannerFacts {
         return sku.uppercase(Locale.US)
     }
 
-    fun modelName(sku: String): String = "13R"
+    fun modelName(sku: String): String {
+        return when (SystemProperties.get("ro.boot.prjname", "")) {
+            "23851" -> "Ace 5"
+            "23867" -> "13R"
+            else -> SystemProperties.get("ro.product.model", "")
+                .removePrefix("OnePlus ")
+                .ifEmpty { sku }
+        }
+    }
 
     fun readVolatile(context: Context): BannerSnapshot {
         val mem = memory()

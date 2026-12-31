@@ -16,7 +16,7 @@ limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="device_title">Настройки OnePlus</string>
-    <string name="device_summary">Дополнительные настройки для OnePlus 13R / Ace 5</string>
+    <string name="device_summary">Дополнительные настройки для устройства OnePlus</string>
 
     <!-- Notification slider -->
     <string name="notification_slider_category_title">Переключатель режимов</string>
