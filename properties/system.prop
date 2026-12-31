@@ -1,0 +1,14 @@
+# lmkd
+ro.lmk.swap_compression_ratio=2
+ro.lmk.relaxed_available_memory=true
+ro.lmk.swap_free_low_percentage=10
+ro.lmk.psi_partial_stall_ms=100
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.kill_heaviest_task=false
+ro.lmk.kill_timeout_ms=100
+
+# Cached apps freezer
+persist.device_config.activity_manager_native_boot.use_freezer=true
+
+# Charger
+ro.charger.enable_suspend=1

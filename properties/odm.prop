@@ -14,7 +14,7 @@ ro.hardware.camera=oemlayer
 # Radio
 persist.vendor.oplus.rtsar.licenses=1
 persist.vendor.oplus.tddsawless.licenses=1
-persist.vendor.radio.force_on_dc=true
+persist.vendor.radio.force_on_dc=false
 persist.vendor.radio.mdccbsize=164
 persist.vendor.radio.virtualcomm=1
 ro.sys.reserve.integrate=true
@@ -23,3 +23,6 @@ ro.vendor.oplus.radio.sar_regionmark=FCC
 
 # SVN
 ro.build.version.svn=56
+
+# Perf
+ro.vendor.qspm.enable=false

@@ -1,3 +1,6 @@
+# Activity trigger
+ro.activity_trigger.enable=false
+
 # Audio
 audio.sys.mute.latency.factor=2
 audio.sys.noisy.broadcast.delay=600
@@ -13,7 +16,7 @@ use.voice.path.for.pcm.voip=true
 
 # Bluetooth
 persist.bluetooth.bqr.choppy_threshold=1,1
-persist.bluetooth.bqr.event_mask=0x8004001E
+persist.bluetooth.bqr.event_mask=0
 persist.bluetooth.bqr.min_interval_ms=6000
 persist.bluetooth.snooplogfilter.profiles.a2dp.enabled=true
 persist.bluetooth.snooplogfilter.profiles.map=fullfilter
@@ -34,8 +37,8 @@ persist.sys.horae.enable=1
 persist.dbg.volte_avail_ovr=1
 persist.dbg.vt_avail_ovr=1
 persist.dbg.wfc_avail_ovr=1
-persist.vendor.ims.rtp.enableqxdm=15
-persist.vendor.ims.vt.enableadb=3
+persist.vendor.ims.rtp.enableqxdm=0
+persist.vendor.ims.vt.enableadb=0
 
 # Media
 media.aac_51_output_enabled=true
