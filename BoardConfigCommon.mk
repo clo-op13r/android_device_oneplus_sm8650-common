@@ -273,3 +273,6 @@ TARGET_WLAN_SKIP_INI_SYMLINK := true
 
 # Include the proprietary files BoardConfig.
 include vendor/oneplus/sm8650-common/BoardConfigVendor.mk
+
+# Include Dolby BoardConfig.
+include vendor/dolby/BoardConfigVendor.mk
