@@ -1,0 +1,2 @@
+# Allow cameraserver to read QTI GPP system property
+get_prop(cameraserver, vendor_sys_gpp_prop)

@@ -49,8 +49,9 @@ allow kernel self:capability net_bind_service;
 # (which wrote hwservice_manager instead of service_manager; private domains cannot be named in vendor policy)
 dontaudit appdomain vendor_hal_perf2_service:service_manager find;
 
-# Allow mediaserver to read QTI display properties
+# Allow mediaserver and cameraserver to read QTI display properties
 get_prop(mediaserver, vendor_display_prop)
+get_prop(cameraserver, vendor_display_prop)
 
 # Silence benign qseecomd UFS LUN scan probing non-LUN4 raw devices (LUN4 is allowed in sepolicy_vndr)
 dontaudit tee device:chr_file rw_file_perms;
@@ -69,3 +70,6 @@ dontaudit subsystem_daemon vendor_sysfs_soc_sensitive:file read;
 
 # AIDL Audio HAL syslog access
 allow hal_audio_default kernel:system syslog_read;
+
+# Allow Power HAL to query DisplayConfig AIDL service
+hal_client_domain(hal_power_default, hal_graphics_composer)
