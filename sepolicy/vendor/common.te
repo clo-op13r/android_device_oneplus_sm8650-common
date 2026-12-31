@@ -1,7 +1,6 @@
 # GNSS HAL reading qc_aon_presence prop
 get_prop(vendor_hal_gnss_qti, vendor_qc_aon_prop)
 
-
 # qti_init_shell accessing /mnt/vendor/persist/wlan and UFS read_ahead_kb
 allow vendor_qti_init_shell vendor_sysfs_scsi_target:file w_file_perms;
 
@@ -10,7 +9,6 @@ set_prop(hal_audio_default, vendor_audio_prop)
 
 # PowerOptService reading measured_fps
 allow vendor_hal_poweroptservice_qti vendor_sysfs_graphics:file r_file_perms;
-
 
 # Camera HAL spurious zygote_config_prop read
 dontaudit hal_camera_default zygote_config_prop:file read;
@@ -58,7 +56,6 @@ get_prop(mediaserver, vendor_display_prop)
 dontaudit tee device:chr_file rw_file_perms;
 dontaudit tee { boot_block_device vendor_gpt_block_device vendor_xbl_block_device }:blk_file r_file_perms;
 
-
 # Allow Perf HAL to inspect /proc of vendor HAL domains
 r_dir_file(vendor_hal_perf_default, { hal_audio_default hal_graphics_composer_default mediacodec vendor_shsusrd })
 
@@ -69,3 +66,6 @@ set_prop(vendor_init, vendor_ssr_prop)
 dontaudit { rild vendor_hal_gnss_qti } vendor_pd_locater_dbg_prop:file read;
 dontaudit hal_wifi_default persist_vendor_debug_wifi_prop:file read;
 dontaudit subsystem_daemon vendor_sysfs_soc_sensitive:file read;
+
+# AIDL Audio HAL syslog access
+allow hal_audio_default kernel:system syslog_read;
