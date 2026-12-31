@@ -36,6 +36,10 @@ $(foreach sku,pineapple cliffs, \
 $(call soong_config_set_bool,qtiaudio,pal_prefer_master_gain,true)
 $(call soong_config_set_bool,qtiaudio,pal_oplus_speaker_protection,true)
 
+# APNs
+PRODUCT_COPY_FILES += \
+    device/sample/etc/apns-full-conf.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/apns-conf.xml
+
 # Boot control
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
@@ -92,7 +96,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
 
-$(call soong_config_set,surfaceflinger,udfps_lib,//hardware/oplus:libudfps_extension.oplus)
 endif
 
 
@@ -127,7 +130,6 @@ PRODUCT_PACKAGES += \
     ueventd.oplus.rc \
     ueventd.qcom.rc
 
-$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_oplus)
 
 # IR
 ifneq ($(TARGET_IS_TABLET),true)
@@ -139,29 +141,6 @@ PRODUCT_COPY_FILES += \
 
 $(call inherit-product-if-exists, vendor/ConsumerIRApp/product.mk)
 endif
-
-# Kernel
-TARGET_KERNEL_DLKM_DISABLE := false
-TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := true
-TARGET_KERNEL_DLKM_BT_OVERRIDE := true
-TARGET_KERNEL_DLKM_CAMERA_OVERRIDE := true
-TARGET_KERNEL_DLKM_NFC_OVERRIDE := true
-TARGET_KERNEL_DLKM_ESE_OVERRIDE := true
-TARGET_KERNEL_DLKM_DATA_OVERRIDE := true
-TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := true
-TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := true
-TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := true
-TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := true
-TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := true
-TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := true
-TARGET_KERNEL_DLKM_WLAN_OVERRIDE := true
-TARGET_KERNEL_DLKM_MMRM_OVERRIDE := true
-TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := true
-TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := true
-TARGET_KERNEL_DLKM_SYNX_OVERRIDE := true
-TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := true
-TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := true
-TARGET_KERNEL_DLKM_SPU_OVERRIDE := true
 
 # Keymint
 PRODUCT_PACKAGES += \
@@ -208,9 +187,6 @@ PRODUCT_PACKAGES += \
 # Overlays
 $(call inherit-product, hardware/oplus/overlay/generic/generic.mk)
 
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-custom
-
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
     OPlusCarrierConfigResCommon \
@@ -236,6 +212,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/perf/perf/perfconfigstore.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/perfconfigstore.xml \
     $(LOCAL_PATH)/configs/perf/perf/targetsysnodesconfigs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/targetsysnodesconfigs.xml
 
+# USB
+TARGET_HAS_DIAG_ROUTER := true
+
 # QTI components
 TARGET_COMMON_QTI_COMPONENTS := \
     adreno \
@@ -259,6 +238,10 @@ PRODUCT_PACKAGES += \
 
 # SMMU
 TARGET_USES_SMMU_PROXY := true
+
+# Display HAL
+include hardware/qcom-caf/sm8650/display/config/display-board.mk
+include hardware/qcom-caf/sm8650/display/config/display-product.mk
 
 # SecureElement
 ifneq ($(TARGET_IS_TABLET),true)
@@ -299,7 +282,9 @@ PRODUCT_SHIPPING_API_LEVEL += $(BOARD_SHIPPING_API_LEVEL)
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/oplus
+    hardware/oplus \
+    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
+    hardware/qcom-caf/sm8650/audio/st-hal-ar
 
 # Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
