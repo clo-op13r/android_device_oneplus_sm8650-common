@@ -221,6 +221,13 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Platform
 TARGET_BOARD_PLATFORM := pineapple
 
+# Perf (Linux 6.6 DRM paths and pineapple tuning)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/perf/lm/QGPE.xml:$(TARGET_COPY_OUT_VENDOR)/etc/lm/QGPE.xml \
+    $(LOCAL_PATH)/configs/perf/perf/perfboostsconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/perfboostsconfig.xml \
+    $(LOCAL_PATH)/configs/perf/perf/perfconfigstore.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/perfconfigstore.xml \
+    $(LOCAL_PATH)/configs/perf/perf/targetsysnodesconfigs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/targetsysnodesconfigs.xml
+
 # QTI components
 TARGET_COMMON_QTI_COMPONENTS := \
     adreno \
