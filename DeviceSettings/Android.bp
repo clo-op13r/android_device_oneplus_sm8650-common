@@ -6,6 +6,7 @@
 
 android_app {
     name: "DeviceSettings",
+    overrides: ["QCC"],
 
     srcs: [
         "src/**/*.java",
@@ -19,7 +20,6 @@ android_app {
     init_rc: ["init.device.settings.rc"],
 
     static_libs: [
-        "ax_compose",
         "SettingsLib",
         "androidx.activity_activity-compose",
         "androidx.core_core-ktx",
