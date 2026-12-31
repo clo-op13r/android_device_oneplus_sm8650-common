@@ -25,6 +25,9 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
 
+# Allocator
+PRODUCT_USE_SCUDO := true
+
 # Audio
 PRODUCT_COPY_FILES += \
 $(foreach sku,pineapple cliffs, \
@@ -92,6 +95,7 @@ PRODUCT_COPY_FILES += \
 $(call soong_config_set,surfaceflinger,udfps_lib,//hardware/oplus:libudfps_extension.oplus)
 endif
 
+
 # Health
 PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
@@ -132,6 +136,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.consumerir.xml
+
+$(call inherit-product-if-exists, vendor/ConsumerIRApp/product.mk)
 endif
 
 # Kernel
@@ -264,7 +270,8 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     sensors.dynamic_sensor_hal \
     sensors.udfps \
-    sensors.fusionlight
+    sensors.fusionlight \
+    vendor.lineage.oplus_als.service
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
