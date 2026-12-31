@@ -213,8 +213,8 @@ fi
 echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # cpuset parameters
-echo 0-1 5-6 > /dev/cpuset/background/cpus
-echo 0-1 5-6 > /dev/cpuset/system-background/cpus
+echo 0-1 > /dev/cpuset/background/cpus
+echo 0-1,5-6 > /dev/cpuset/system-background/cpus
 
 
 # configure bus-dcvs
@@ -305,6 +305,14 @@ do
 	echo 2726 > $ddrprime/freq_scale_ceil_mhz
 done
 
+# Disable block I/O stats accounting overhead
+for queue in /sys/block/sd*/queue /sys/block/dm-*/queue
+do
+	if [ -f "$queue/iostats" ]; then
+		echo 0 > "$queue/iostats"
+	fi
+done
+
 echo s2idle > /sys/power/mem_sleep
 echo N > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
 
@@ -329,7 +337,7 @@ verify_pasr_support()
 enable_thp()
 {
 	# Enable THP
-	echo always > /sys/kernel/mm/transparent_hugepage/enabled
+	echo madvise > /sys/kernel/mm/transparent_hugepage/enabled
 
 	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
 	MemTotal=${MemTotalStr:16:8}
