@@ -149,6 +149,7 @@ vendor.camera.aux.packageexcludelist=org.telegram.messenger,org.thunderdog.chall
 ro.crypto.metadata_init_delete_all_keys.enabled=true
 
 # Display
+ro.surface_flinger.supports_background_blur=1
 ro.vendor.display.sensortype=2
 
 # DPM

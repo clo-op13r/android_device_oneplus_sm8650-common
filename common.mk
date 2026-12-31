@@ -312,6 +312,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.vulkan=adreno \
     ro.opengles.version=196610
 
+# Kernel
+TARGET_KERNEL_VERSION := 6.6
+
 # QTI components
 TARGET_COMMON_QTI_COMPONENTS := \
     alarm \
@@ -335,8 +338,8 @@ PRODUCT_PACKAGES += \
 TARGET_USES_SMMU_PROXY := true
 
 # Display HAL
-include hardware/qcom-caf/sm8650/display/config/display-board.mk
-include hardware/qcom-caf/sm8650/display/config/display-product.mk
+include hardware/qcom-caf/sm8650/display/hal/config/display-board.mk
+include hardware/qcom-caf/sm8650/display/hal/config/display-product.mk
 
 # SecureElement
 ifneq ($(TARGET_IS_TABLET),true)

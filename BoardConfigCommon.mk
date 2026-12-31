@@ -180,7 +180,7 @@ TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
 
 # Display
-include hardware/qcom-caf/sm8650/display/config/display-board.mk
+include hardware/qcom-caf/sm8650/display/hal/config/display-board.mk
 
 # Fingerprint
 TARGET_SURFACEFLINGER_UDFPS_LIB := //hardware/oplus:libudfps_extension.oplus
