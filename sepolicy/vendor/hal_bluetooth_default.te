@@ -1,0 +1,2 @@
+hal_attribute_service(hal_bluetooth, vendor_hal_bluetooth_sar_service)
+hal_client_domain(hal_bluetooth_default, hal_thermal)

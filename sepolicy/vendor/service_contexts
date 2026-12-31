@@ -8,3 +8,6 @@ vendor.qti.hardware.paleventnotifier.IPALEventNotifier/default        u:object_r
 # Display HAL (DISPLAY.LA.5.0 / Mapper5 / AIQE)
 mapper/qti                                              u:object_r:hal_graphics_mapper_service:s0
 vendor.qti.hardware.display.aiqe.IDisplayAiqe/default   u:object_r:vendor_hal_display_aiqe_aidl_service:s0
+
+# Bluetooth SAR AIDL
+vendor.qti.hardware.bluetooth_sar.IBluetoothSar/default u:object_r:vendor_hal_bluetooth_sar_service:s0
