@@ -73,3 +73,9 @@ allow hal_audio_default kernel:system syslog_read;
 
 # Allow Power HAL to query DisplayConfig AIDL service
 hal_client_domain(hal_power_default, hal_graphics_composer)
+
+# Linux 6.14+ / 7.3 enforces policycap netlink_xperm; grant matching nlmsg xperms
+# to QCOM vendor networking daemons (nicmd, cnd, ipacm, qms, shsusrd, fstman)
+allow { vendor_nicmd vendor_cnd hal_tetheroffload vendor_qms vendor_shsusrd vendor_fstman } self:netlink_route_socket nlmsg;
+allowxperm { vendor_nicmd vendor_cnd hal_tetheroffload vendor_qms vendor_shsusrd vendor_fstman } self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;
+allow vendor_nicmd self:netlink_xfrm_socket nlmsg;
