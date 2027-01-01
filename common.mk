@@ -313,7 +313,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.opengles.version=196610
 
 # Kernel
-TARGET_KERNEL_VERSION := 6.6
+TARGET_KERNEL_VERSION := 7.3
 TARGET_USE_AIDL_QTI_BT_AUDIO := true
 
 # QTI components
@@ -453,3 +453,6 @@ $(call inherit-product, vendor/dolby/dolby.mk)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8650-common/sm8650-common-vendor.mk)
+
+# Kernel 7.3 (android-mainline) has no AOSP 16 FCM entry yet
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false

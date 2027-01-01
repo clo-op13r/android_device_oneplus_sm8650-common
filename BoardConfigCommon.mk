@@ -86,67 +86,37 @@ BOARD_BOOTCONFIG := \
     androidboot.vendor.qspa=true
 
 BOARD_KERNEL_BASE := 0x00000000
-BOARD_KERNEL_CMDLINE := sysctl.kernel.firmware_config.force_sysfs_fallback=1 init_on_alloc=0 nosoftlockup workqueue.watchdog_thresh=0 rcu_nocbs=all
+BOARD_KERNEL_CMDLINE := sysctl.kernel.firmware_config.force_sysfs_fallback=1 init_on_alloc=0 nosoftlockup workqueue.watchdog_thresh=0 rcu_nocbs=all clk_ignore_unused regulator_ignore_unused
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
+TARGET_KERNEL_VERSION := 7.3
 TARGET_KERNEL_SOURCE := kernel/oneplus/sm8650
-TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    vendor/pineapple_perf.config
+TARGET_KERNEL_QCOM_SOURCE := kernel/oneplus/sm8650-qcom
+TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_perf_inline.config
+TARGET_KERNEL_CLANG_VERSION := r596125
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
-    CONFIG_OPLUS_DEVICE_DTBS=y
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/oneplus/sm8650-modules
-TARGET_KERNEL_EXT_MODULES := \
-    qcom/opensource/mmrm-driver \
-    qcom/opensource/mm-drivers/hw_fence \
-    qcom/opensource/mm-drivers/msm_ext_display \
-    qcom/opensource/mm-drivers/sync_fence \
-    qcom/opensource/securemsm-kernel \
-    qcom/opensource/spu-kernel \
-    qcom/opensource/dsp-kernel \
-    qcom/opensource/synx-kernel \
-    qcom/opensource/audio-kernel \
-    qcom/opensource/camera-kernel \
-    qcom/opensource/datarmnet-ext/mem \
-    qcom/opensource/dataipa/drivers/platform/msm \
-    qcom/opensource/datarmnet/core \
-    qcom/opensource/datarmnet-ext/shs \
-    qcom/opensource/datarmnet-ext/aps \
-    qcom/opensource/datarmnet-ext/offload \
-    qcom/opensource/datarmnet-ext/perf \
-    qcom/opensource/datarmnet-ext/perf_tether \
-    qcom/opensource/datarmnet-ext/sch \
-    qcom/opensource/datarmnet-ext/wlan \
-    qcom/opensource/display-drivers/msm \
-    qcom/opensource/eva-kernel \
-    qcom/opensource/video-driver \
-    qcom/opensource/graphics-kernel \
-    qcom/opensource/graphics-kernel/oplus_sync_fence \
-    qcom/opensource/touch-drivers \
-    qcom/opensource/wlan/platform \
-    qcom/opensource/wlan/qcacld-3.0/.kiwi_v2 \
-    qcom/opensource/bt-kernel \
-    nxp/opensource/driver \
-    st/opensource/eSE-driver \
-    oplus/hardware/radio/kernel:kbuild \
-    oplus/kernel/cpu/thermal:kbuild \
-    oplus/kernel/device_info/tri_state_key:kbuild \
-    oplus/kernel/dfr:kbuild \
-    oplus/kernel/network:kbuild \
-    oplus/kernel/touchpanel/oplus_touchscreen_v2/touch_custom:kbuild \
-    oplus/kernel/touchpanel/synaptics_hbp \
-    oplus/kernel/tp/hbp/hbp:kbuild \
-    oplus/secure/common/bsp/drivers/oplus_secure_common \
-    oplus/secure/biometrics/fingerprints/bsp/uff/driver:kbuild \
-    oplus/sensor/kernel/qcom:kbuild
+    CONFIG_OPLUS_DEVICE_DTBS=y \
+    KCONFIG_EXT_PREFIX=../sm8650-qcom/ \
+    KBUILD_INTREE_MODULES_LIST=$(abspath $(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.list.gki.pineapple) \
+    KCFLAGS=-D__ANDROID_COMMON_KERNEL__
 
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_SOURCE)/modules.system_dlkm.list.msm.pineapple))
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_SOURCE)/modules.vendor_dlkm.list.msm.pineapple))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_SOURCE)/modules.vendor_boot.list.msm.pineapple))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_SOURCE)/modules.recovery.list.msm.pineapple))
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.pineapple
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/oneplus
+TARGET_KERNEL_EXT_MODULES := \
+    sm8650-qcom:kbuild \
+    $(addprefix sm8650-modules/,$(addsuffix :kbuild, \
+        $(shell sed 's/\#.*$$//;/^$$/d' $(TARGET_KERNEL_EXT_MODULE_ROOT)/sm8650-modules/scripts/inline/modules.list)))
+
+BUILD_BROKEN_SRC_DIR_RW_ALLOWLIST += \
+    $(abspath kernel/oneplus/sm8650-qcom) \
+    $(abspath kernel/oneplus/sm8650-modules)
+
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.system_dlkm.list.msm.pineapple))
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.vendor_dlkm.list.msm.pineapple))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.vendor_boot.list.msm.pineapple))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.recovery.list.msm.pineapple))
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.vendor_blocklist.msm.pineapple
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
 SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
@@ -194,7 +164,6 @@ TARGET_INIT_VENDOR_LIB := //device/oneplus/sm8650-common:libinit_oplus
 # Platform
 BOARD_USES_QCOM_HARDWARE := true
 TARGET_BOARD_PLATFORM := pineapple
-TARGET_KERNEL_VERSION := 6.6
 
 # Properties
 TARGET_ODM_PROP += $(COMMON_PATH)/properties/odm.prop
