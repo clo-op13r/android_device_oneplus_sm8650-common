@@ -141,7 +141,9 @@ if [ -d /proc/sys/walt ]; then
 
 	# configure maximum frequency of silver cluster when load is not detected and ensure that
 	# other clusters' fmax remains uncapped by setting the frequency to S32_MAX
-	echo 1804800 2707200 2707200 2147483647 > /proc/sys/walt/sched_fmax_cap
+	if [ -f /proc/sys/walt/sched_fmax_cap ]; then
+		echo 1804800 2707200 2707200 2147483647 > /proc/sys/walt/sched_fmax_cap
+	fi
 
 	# Turn off scheduler boost at the end
 	echo 0 > /proc/sys/walt/sched_boost

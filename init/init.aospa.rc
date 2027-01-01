@@ -19,11 +19,6 @@ on boot
     chmod 0666 /dev/cpuset/top-app/cgroup.procs
     chmod 0666 /dev/cpuset/cgroup.procs
 
-    chown system system /dev/stune/background/cgroup.procs
-    chown system system /dev/stune/top-app/cgroup.procs
-    chmod 0666 /dev/stune/background/cgroup.procs
-    chmod 0666 /dev/stune/top-app/cgroup.procs
-
 on property:vendor.post_boot.parsed=1
     # Keep dex2oat off Prime core (CPU7)
     setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6

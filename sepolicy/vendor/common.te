@@ -58,7 +58,8 @@ dontaudit tee device:chr_file rw_file_perms;
 dontaudit tee { boot_block_device vendor_gpt_block_device vendor_xbl_block_device }:blk_file r_file_perms;
 
 # Allow Perf HAL to inspect /proc of vendor HAL domains
-r_dir_file(vendor_hal_perf_default, { hal_audio_default hal_graphics_composer_default mediacodec vendor_shsusrd })
+r_dir_file(vendor_hal_perf_default, { hal_audio_default hal_graphics_composer_default mediacodec vendor_shsusrd vendor_hal_poweroptservice_qti })
+allow vendor_hal_perf_default surfaceflinger:file getattr;
 
 # Allow vendor_init to set persist.vendor.ssr.restart_level
 set_prop(vendor_init, vendor_ssr_prop)

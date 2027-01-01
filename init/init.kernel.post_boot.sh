@@ -47,8 +47,8 @@ function configure_zram_parameters() {
 		let zRamSizeMB=8192
 	fi
 
-	# And enable lz4 zram compression for Go targets.
-	if [ "$low_ram" == "true" ]; then
+	# Use lz4 zram compression when supported by the kernel.
+	if grep -qw lz4 /sys/block/zram0/comp_algorithm 2>/dev/null; then
 		echo lz4 > /sys/block/zram0/comp_algorithm
 	fi
 
