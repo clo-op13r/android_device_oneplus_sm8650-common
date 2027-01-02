@@ -47,8 +47,10 @@ function configure_zram_parameters() {
 		let zRamSizeMB=8192
 	fi
 
-	# Use lz4 zram compression when supported by the kernel.
-	if grep -qw lz4 /sys/block/zram0/comp_algorithm 2>/dev/null; then
+	# Prefer zstd zram compression when supported by the kernel, falling back to lz4.
+	if grep -qw zstd /sys/block/zram0/comp_algorithm 2>/dev/null; then
+		echo zstd > /sys/block/zram0/comp_algorithm
+	elif grep -qw lz4 /sys/block/zram0/comp_algorithm 2>/dev/null; then
 		echo lz4 > /sys/block/zram0/comp_algorithm
 	fi
 
