@@ -67,7 +67,6 @@ set_prop(vendor_init, vendor_ssr_prop)
 # Silence benign user-build debug property and sensitive socinfo probes
 dontaudit { rild vendor_hal_gnss_qti } vendor_pd_locater_dbg_prop:file read;
 dontaudit hal_wifi_default persist_vendor_debug_wifi_prop:file read;
-dontaudit subsystem_daemon vendor_sysfs_soc_sensitive:file read;
 
 # AIDL Audio HAL syslog access
 allow hal_audio_default kernel:system syslog_read;
@@ -80,3 +79,21 @@ hal_client_domain(hal_power_default, hal_graphics_composer)
 allow { vendor_nicmd vendor_cnd hal_tetheroffload vendor_qms vendor_shsusrd vendor_fstman } self:netlink_route_socket nlmsg;
 allowxperm { vendor_nicmd vendor_cnd hal_tetheroffload vendor_qms vendor_shsusrd vendor_fstman } self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;
 allow vendor_nicmd self:netlink_xfrm_socket nlmsg;
+
+# rmt_storage checking /proc/oplusVersion
+r_dir_file(vendor_rmt_storage, vendor_proc_oplus_version)
+
+# qti_init_shell accessing /mnt/vendor/persist/wlan and vm.swappiness
+allow vendor_qti_init_shell vendor_persist_wcnss_service_file:dir r_dir_perms;
+allow vendor_qti_init_shell vendor_persist_wcnss_service_file:file { rw_file_perms setattr };
+allow vendor_qti_init_shell vendor_proc_swappiness:file w_file_perms;
+
+# Oplus sensor HAL property reads
+get_prop(hal_oplus_sensor_aidl, vendor_sensors_prop)
+
+# Allow USB HAL to read panel backlight brightness for display-off suspend check
+r_dir_file(vendor_hal_usb_qti, vendor_sysfs_graphics)
+
+# Silence benign spurious reads
+dontaudit oplus_touchdaemon default_prop:file read;
+dontaudit kernel mnt_vendor_file:dir search;

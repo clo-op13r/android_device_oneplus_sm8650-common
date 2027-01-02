@@ -1,3 +1,0 @@
-# Label ISnapdragonServices so system/perf probes fail cleanly without SELinux denials
-type vendor_hal_snapx_service, hal_service_type, service_manager_type;
-allow vendor_hal_snapx_service_qti_client vendor_hal_snapx_service:service_manager find;

@@ -1,2 +1,0 @@
-type vendor_hal_display_aiqe_aidl_service, hal_service_type, protected_service, service_manager_type;
-type vendor_hal_bluetooth_sar_service, hal_service_type, protected_service, service_manager_type;
