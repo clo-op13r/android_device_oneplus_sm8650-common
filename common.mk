@@ -81,16 +81,16 @@ PRODUCT_PACKAGES += \
     libmediautils_vendor.vendor \
     libmemunreachable.vendor
 
-$(call soong_config_set,qtiaudio,headers_namespace,hardware/qcom-caf/sm8650)
-$(call soong_config_set,qtiaudio,libarpal_namespace,hardware/qcom-caf/sm8650)
+$(call soong_config_set,qtiaudio,headers_namespace,.)
+$(call soong_config_set,qtiaudio,libarpal_namespace,.)
 $(call soong_config_set_bool,qtiaudio,pal_oplus_speaker_protection,true)
 $(call soong_config_set_bool,qtiaudio,pal_prefer_master_gain,true)
 $(call soong_config_set_bool,qtiaudio,pal_voip_sample_rate_calibration,true)
 $(call soong_config_set,tinycompress,enable_extended_compress_format,true)
 
-AUDIO_HAL_DIR := hardware/qcom-caf/sm8650/audio/primary-hal
+AUDIO_HAL_DIR := vendor/qcom/opensource/audio-hal/primary-hal
 CONFIG_HAL_SRC_DIR := $(AUDIO_HAL_DIR)/configs/pineapple
-CONFIG_PAL_SRC_DIR := hardware/qcom-caf/sm8650/audio/pal/configs/pineapple
+CONFIG_PAL_SRC_DIR := vendor/qcom/opensource/pal/configs/pineapple
 CONFIG_SKU_OUT_DIR := $(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_pineapple
 
 PRODUCT_COPY_FILES += \
@@ -206,6 +206,8 @@ PRODUCT_PACKAGES += \
     init.target.rc \
     ueventd.oplus.rc \
     ueventd.qcom.rc
+
+$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_oplus)
 
 
 # IR
@@ -338,10 +340,6 @@ PRODUCT_PACKAGES += \
 # SMMU
 TARGET_USES_SMMU_PROXY := true
 
-# Display HAL
-include hardware/qcom-caf/sm8650/display/hal/config/display-board.mk
-include hardware/qcom-caf/sm8650/display/hal/config/display-product.mk
-
 # SecureElement
 ifneq ($(TARGET_IS_TABLET),true)
 PRODUCT_COPY_FILES += \
@@ -382,8 +380,7 @@ PRODUCT_SHIPPING_API_LEVEL += $(BOARD_SHIPPING_API_LEVEL)
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/oplus \
-    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
-    hardware/qcom-caf/sm8650/audio/st-hal-ar
+    vendor/qcom/opensource/audio-hal/st-hal-ar
 
 # Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
